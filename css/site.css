@@ -321,3 +321,14 @@ dialog.rueckmeldung .schliessen{position:absolute;right:14px;top:12px;background
 .erst-der-anfang{max-width:640px;margin:56px auto 0;text-align:center;padding-top:40px;border-top:1px solid rgba(201,164,92,.35)}
 .erst-der-anfang h3{font-family:var(--serif, "Lora", serif);font-size:clamp(24px,3.2vw,32px);font-weight:400;margin:0 0 14px;color:var(--elfenbein)}
 .erst-der-anfang p{margin:0 auto 10px;color:rgba(255,255,255,.82)}
+
+/* Zweiter Absatz Geschichten-Einleitung (10.10.2026) */
+.abschnitt-kopf .lead + .lead{margin-top:12px}
+
+/* Begründung im Duftfinder-Ergebnis (10.10.2026) */
+.sf-warum{margin:6px 0 10px}
+.sf-stufe{font-size:13px;font-weight:600;color:var(--gold-hell);margin:0 0 4px}
+.sf-wunsch{font-size:13px;margin:0 0 3px;line-height:1.45}
+.sf-wunsch.sf-unbekannt,.sf-wunsch.sf-benachbart{opacity:.75;font-style:italic}
+.sf-hinweis{opacity:.85}
+.sf-shop-hinweis{font-size:14px;margin:6px 0 8px;opacity:.85}

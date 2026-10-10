@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Duftfinder – SF VIVERE · Für dich ausgewählt</title>
-<meta name="description" content="Vier kurze Fragen zu deinen Duftvorlieben – danach zeigt dir der Duftfinder bis zu drei passende Düfte aus Stefanies geprüfter Auswahl.">
+<meta name="description" content="Fünf kurze Fragen zu deinen Duftvorlieben – danach zeigt dir der Duftfinder bis zu drei passende Düfte aus Stefanies geprüfter Auswahl.">
 <meta name="theme-color" content="#10152A">
 <link rel="icon" href="assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -38,7 +38,7 @@
   <!-- ================= STARTSEITE ================= -->
   <section class="ansicht" id="ansicht-start">
     <h1>Welcher Duft könnte zu <em>dir</em> passen?</h1>
-    <p class="untertext">Vier kurze Fragen: für wen, welche Duftrichtung du magst – und welche Richtungen oder einzelnen Duftnoten du nicht magst. Danach zeigt dir der Duftfinder bis zu drei Düfte auf einmal, die zu deinen Antworten passen könnten.</p>
+    <p class="untertext">Fünf kurze Fragen: für wen, welche Richtung, wie intensiv, für welchen Anlass – und was du nicht magst. Danach zeigt dir der Duftfinder bis zu drei Düfte auf einmal, die zu deinen Antworten passen könnten.</p>
     <button class="btn btn-primary" id="btn-start">Duftfinder starten</button>
     <p class="untertext" style="font-size:14px;margin-top:16px;opacity:.75">Ohne Anmeldung. Deine Antworten bleiben in deinem Browser und werden nicht gespeichert.</p>
   </section>
@@ -74,6 +74,7 @@
   <section class="ansicht" id="ansicht-kein-treffer" hidden>
     <button class="btn-zurueck" id="btn-zurueck-fallback" type="button" aria-label="Zurück zur letzten Frage">← Zurück</button>
     <h2>Noch kein eindeutiger Treffer? Dann suchen wir gemeinsam weiter.</h2>
+    <p class="frage-hinweis" id="kein-treffer-grund" hidden></p>
     <p>Schreib mir, was du magst und was gar nicht geht – ich schaue persönlich, was zu dir passen könnte.</p>
     <a class="btn btn-primary" data-kontakt-link href="https://ig.me/m/stefanie.foerster82" target="_blank" rel="noopener noreferrer">Nachricht schreiben</a>
 
@@ -97,6 +98,7 @@
 <script src="data/duefte.js"></script>
 <script src="data/duefte-ergaenzung.js"></script>
 <script src="config/duftfamilien.js"></script>
+<script src="config/duftprofile.js"></script>
 <script src="config/fragen.js"></script>
 <script src="js/scoring.js"></script>
 <script src="js/app.js"></script>

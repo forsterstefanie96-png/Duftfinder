@@ -86,7 +86,7 @@ const SF_DUEFTE_ERGAENZUNG = [
     produktname: "Amphera",
     zielgruppe: "Damen",
     duftfamilie: "",
-    kurzbeschreibung: "Laut Hersteller raffiniert und umhüllend – florale, orientalische und Gourmand-Akzente in einem intensiven Zusammenspiel.",
+    kurzbeschreibung: "Laut Hersteller raffiniert und umhüllend – zieht Aufmerksamkeit auf sich und hinterlässt Eindruck, mit floralen, orientalischen und Gourmand-Akzenten.",
     kopfnoten: ["Bergamotte", "Birne", "Blutorange", "Gardenie", "Jasmin", "Kaffee", "Mandarinorange", "Mandel", "Neroli", "schwarze Johannisbeere", "Trüffel", "Ylang-Ylang", "Zitrone"],
     herznoten: ["fruchtige Noten", "Gardenie", "Gewürze", "Honig", "Iris", "Jasmin", "Lotus", "Moos", "Neroli-Essenz", "Orangenblüte", "Pfirsich", "Rose", "Tuberose", "wilde Orchidee", "Ylang-Ylang"],
     basisnoten: ["Ambra", "Ambrofix", "Bienenwachs", "Bourbonvanille", "Dunkle Schokolade", "Kakaofrucht", "Karamell", "Kaschmirholz", "Lakritz", "Moschus", "Patschuli", "Praline", "Sandelholz", "Serenolide", "Tonkabohne", "Vanille", "Vetiver", "Weihrauch", "Zimt", "Zitronatzitrone"],

@@ -159,7 +159,7 @@ window.SF = (function () {
           el("h3", { id: "t-" + g.id, text: g.titel }),
           el("p", { "class": "unterzeile", text: g.unterzeile }),
           el("p", { "class": "einstieg-text", text: g.einstieg }),
-          el("p", { "class": "erzaehl-hinweis", text: (g.figuren || []).some(function (f) { var x = duft(f.duftcode); return x && !x.noten_hinweis; }) ? "Figuren und Szenen sind erzählt. Die Duftangaben unten stammen aus meiner geprüften Duftdatenbank (Herstellerangaben)." : (g.figuren || []).some(function (f) { return duft(f.duftcode); }) ? "Figuren und Szenen sind erzählt. Die Duftangaben unten sind Herstellerangaben laut Chogan-Produktseite." : "Figuren und Szenen sind erzählt." })
+          el("p", { "class": "erzaehl-hinweis", text: (g.figuren || []).some(function (f) { return duft(f.duftcode); }) ? "Die Duftnoten inspirieren die Charaktere und ihre Geschichte. Die angegebenen Duftnoten stammen aus den Herstellerinformationen." : "Die Duftnoten inspirieren die Charaktere und ihre Geschichte." })
         ])
       ]);
       art.appendChild(kopf);

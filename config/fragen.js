@@ -1,17 +1,13 @@
 /* ============================================================
-   DUFTFINDER – FRAGEN-KONFIGURATION (Version 3, 10.10.2026)
+   DUFTFINDER – FRAGEN-KONFIGURATION (fünf Fragen, 10.10.2026)
    ============================================================
-   Vier Fragen. Wirkung (leicht/intensiv) und Anlass sind vorerst
-   entfernt, weil die bisherigen Einstufungen nicht belegt sind.
-
-   Frage 2 und 3 verwenden die offiziellen Duftfamilien und Facetten
-   des Olfazeta-Katalogs (config/duftfamilien.js) – sie beschreiben
-   den GESAMTCHARAKTER eines Duftes.
-   Frage 4 betrifft EINZELNE DUFTNOTEN laut geprüfter Duftpyramide.
+   Ursprünglicher Quizaufbau mit fünf Fragen. Die Zuordnung der Düfte
+   zu Richtung, Wirkung und Anlass steht in config/duftprofile.js,
+   die Auswertung in js/scoring.js.
 
    AUFBAU EINER FRAGE: id, frage, hinweis (optional), mehrfach, optionen
-   Die Optionen für Frage 2–4 werden aus config/duftfamilien.js
-   erzeugt, damit Fragen und Daten immer zusammenpassen.
+   "keine" und "weiss_nicht" schließen sich mit allen anderen
+   Antworten aus (siehe js/app.js).
    ============================================================ */
 
 const DUFTFINDER_FRAGEN = [
@@ -21,33 +17,64 @@ const DUFTFINDER_FRAGEN = [
     mehrfach: false,
     optionen: [
       { wert: "Damen", text: "Damenduft" },
+      { wert: "Unisex", text: "Unisexduft" },
       { wert: "Herren", text: "Herrenduft" },
-      { wert: "Unisex", text: "Unisex-Duft" },
       { wert: "offen", text: "Ich bin für alles offen" }
     ]
   },
   {
     id: "richtung",
-    frage: "Welche Duftrichtung magst du?",
-    hinweis: "Die Richtungen sind die Duftfamilien des Olfazeta-Katalogs. Ein Duft kann zu mehreren gehören.",
+    frage: "Welche Richtung magst du eher?",
     mehrfach: false,
-    optionen: DUFTFINDER_FAMILIEN.map(function (f) { return { wert: f.id, text: f.label }; })
-      .concat([{ wert: "unsicher", text: "noch unsicher" }])
+    optionen: [
+      { wert: "frisch", text: "Frisch" },
+      { wert: "holzig", text: "Holzig" },
+      { wert: "blumig", text: "Blumig" },
+      { wert: "wuerzig", text: "Würzig" },
+      { wert: "fruchtig", text: "Fruchtig" },
+      { wert: "orientalisch", text: "Orientalisch" },
+      { wert: "warm", text: "Warm" },
+      { wert: "unsicher", text: "Noch unsicher" }
+    ]
   },
   {
-    id: "ausschluss_richtung",
-    frage: "Gibt es Duftrichtungen, die du gar nicht magst?",
-    hinweis: "Gemeint ist der Gesamtcharakter: Düfte, die im Katalog zu dieser Duftfamilie gehören, werden nicht vorgeschlagen. Einzelne Noten fragen wir gleich extra ab.",
-    mehrfach: true,
-    optionen: DUFTFINDER_FAMILIEN.map(function (f) { return { wert: f.id, text: f.label }; })
-      .concat([{ wert: "keine", text: "keine" }])
+    id: "intensitaet",
+    frage: "Wie soll dein Duft wirken?",
+    mehrfach: false,
+    optionen: [
+      { wert: "leicht", text: "Eher leicht und zurückhaltend" },
+      { wert: "intensiv", text: "Eher intensiv und präsent" },
+      { wert: "ausgewogen", text: "Ausgewogen" },
+      { wert: "unsicher", text: "Noch unsicher" }
+    ]
   },
   {
-    id: "ausschluss_noten",
-    frage: "Gibt es einzelne Duftnoten, die du nicht magst?",
-    hinweis: "Düfte, deren Duftpyramide diese Note enthält, werden nicht vorgeschlagen.",
+    id: "anlass",
+    frage: "Wann möchtest du ihn hauptsächlich tragen?",
+    mehrfach: false,
+    optionen: [
+      { wert: "alltag", text: "Im Alltag" },
+      { wert: "abend", text: "Am Abend" },
+      { wert: "vielseitig", text: "Vielseitig" },
+      { wert: "beruf", text: "Im Beruf" },
+      { wert: "besondere_anlaesse", text: "Zu besonderen Anlässen" }
+    ]
+  },
+  {
+    id: "ausschluss",
+    frage: "Gibt es Duftrichtungen, die du lieber vermeiden möchtest?",
+    hinweis: "Mehrfachauswahl möglich. Gemeint ist der Gesamtcharakter eines Duftes, nicht einzelne Duftnoten.",
     mehrfach: true,
-    optionen: DUFTFINDER_NOTEN_GRUPPEN.map(function (g) { return { wert: g.id, text: g.label }; })
-      .concat([{ wert: "keine", text: "keine" }])
+    optionen: [
+      { wert: "frisch", text: "Frisch" },
+      { wert: "warm", text: "Warm" },
+      { wert: "orientalisch", text: "Orientalisch" },
+      { wert: "blumig", text: "Blumig" },
+      { wert: "holzig", text: "Holzig" },
+      { wert: "fruchtig", text: "Fruchtig" },
+      { wert: "wuerzig", text: "Würzig" },
+      { wert: "keine", text: "Keine" },
+      { wert: "weiss_nicht", text: "Ich weiß es nicht" }
+    ]
   }
 ];

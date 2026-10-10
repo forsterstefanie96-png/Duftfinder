@@ -7,8 +7,9 @@
 
    Normalerweise muss diese Datei NICHT verändert werden, wenn nur
    neue Fragen, Antworten oder Düfte ergänzt werden.
-   10.10.2026: Hinweistext je Frage und Anzeige aller gleich passenden
-   Düfte in Dreiergruppen ("Weitere passende Düfte zeigen") ergänzt.
+   10.10.2026: Hinweistext je Frage; Treffer nach Stufen in Dreiergruppen
+   ("Weitere passende Düfte zeigen", ohne Wiederholung); Hinweis bei
+   widersprüchlicher Antwort auf der Kein-Treffer-Seite.
    ============================================================ */
 
 (function () {
@@ -38,6 +39,7 @@
   const PRO_SEITE = 3;
   let alleTreffer = [];
   let trefferSeite = 0;
+  let letzteStufen = null;
 
   // ---- Zustand ----
   let aktuellerIndex = 0;
@@ -246,12 +248,22 @@
     fortschrittAnzeige.textContent = "";
 
     if (!auswertung.treffer) {
+      // Hinweis bei widersprüchlicher Antwort (gewählte Richtung zugleich ausgeschlossen)
+      const grund = document.getElementById("kein-treffer-grund");
+      if (grund) {
+        const aus = Array.isArray(antworten.ausschluss) ? antworten.ausschluss : [];
+        const f2 = DUFTFINDER_FRAGEN.find((f) => f.id === "richtung");
+        const opt = f2 && f2.optionen.find((o) => o.wert === antworten.richtung);
+        grund.hidden = !(opt && aus.includes(antworten.richtung));
+        grund.textContent = opt ? "Du hast „" + opt.text + "“ als Richtung gewählt und zugleich ausgeschlossen." : "";
+      }
       viewKeinTreffer.hidden = false;
       window.scrollTo(0, 0);
       return;
     }
 
     alleTreffer = auswertung.alle || auswertung.ergebnisse;
+    letzteStufen = auswertung.stufen || null;
     trefferSeite = 0;
     zeigeTrefferSeite();
 
@@ -259,25 +271,39 @@
     window.scrollTo(0, 0);
   }
 
-  // Gleich passende Düfte: je 3 auf einmal, alle über "Weitere" erreichbar
+  // Treffer seitenweise (je 3), sortiert nach Stufe; "Weitere" zeigt die
+  // nächsten Düfte ohne Wiederholung und verschwindet am Ende der Liste.
+  function stufenText() {
+    if (!letzteStufen) return "";
+    var w = window.DUFTFINDER_WUNSCH || {};
+    if ((!w.intensitaet || w.intensitaet === "unsicher") && (!w.anlass || w.anlass === "vielseitig")) return "";
+    var t = [];
+    if (letzteStufen[1]) t.push(letzteStufen[1] + " gestützt");
+    if (letzteStufen[2]) t.push(letzteStufen[2] + " teilweise gestützt");
+    if (letzteStufen[3]) t.push(letzteStufen[3] + " mit offenen Angaben");
+    return t.length ? " Davon " + t.join(" · ") + "." : "";
+  }
+
   function zeigeTrefferSeite() {
     const start = trefferSeite * PRO_SEITE;
     const teil = alleTreffer.slice(start, start + PRO_SEITE);
     ergebnisListe.innerHTML = "";
     teil.forEach((duft) => { ergebnisListe.appendChild(erstelleDuftKarte(duft)); });
+    const ende = start + teil.length >= alleTreffer.length;
     if (ergebnisAnzahl) {
-      ergebnisAnzahl.textContent = alleTreffer.length > PRO_SEITE
-        ? alleTreffer.length + " Düfte passen gleich gut zu deinen Antworten. Du siehst " +
-          (start + 1) + "–" + (start + teil.length) + " in zufälliger Reihenfolge."
-        : (alleTreffer.length === 1 ? "1 Duft passt zu deinen Antworten." : alleTreffer.length + " Düfte passen zu deinen Antworten.");
+      ergebnisAnzahl.textContent = (alleTreffer.length === 1
+        ? "1 Duft passt zu deinen Antworten."
+        : alleTreffer.length + " Düfte passen zu deinen Antworten." + stufenText() +
+          (alleTreffer.length > PRO_SEITE ? " Du siehst " + (start + 1) + "–" + (start + teil.length) + "." : "")) +
+        (ende && trefferSeite > 0 ? " Das waren alle passenden Düfte." : "");
     }
-    if (btnWeitere) btnWeitere.hidden = alleTreffer.length <= PRO_SEITE;
+    if (btnWeitere) btnWeitere.hidden = ende;
   }
 
   if (btnWeitere) {
     btnWeitere.addEventListener("click", function () {
-      const seiten = Math.ceil(alleTreffer.length / PRO_SEITE);
-      trefferSeite = (trefferSeite + 1) % seiten;
+      if ((trefferSeite + 1) * PRO_SEITE >= alleTreffer.length) return;
+      trefferSeite = trefferSeite + 1;
       zeigeTrefferSeite();
       if (ergebnisAnzahl) ergebnisAnzahl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
