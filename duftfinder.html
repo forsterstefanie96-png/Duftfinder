@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duftfinder – SF VIVERE · Für dich ausgewählt</title>
+<meta name="description" content="Vier kurze Fragen zu deinen Duftvorlieben – danach zeigt dir der Duftfinder bis zu drei passende Düfte aus Stefanies geprüfter Auswahl.">
+<meta name="theme-color" content="#10152A">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="finder-seite">
+
+<header class="kopf">
+  <div class="huelle">
+    <a class="marke" href="index.html" aria-label="SF VIVERE – zur Startseite"><img src="assets/logo/sf-monogramm-weiss.png" alt="" width="45" height="40"><span>SF VIVERE</span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+    <nav id="hauptmenue" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="duftfinder.html" aria-current="page">Duftfinder</a></li>
+        <li><a href="index.html#geschichten">Duftgeschichten</a></li>
+        <li><a href="index.html#duftwissen">Duftwissen</a></li>
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#team">Team</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="app" id="app">
+
+  <div class="app-header">
+    <span class="absender">Der Duftfinder</span>
+    <span class="fortschritt" id="fortschritt-anzeige"></span>
+  </div>
+
+  <!-- ================= STARTSEITE ================= -->
+  <section class="ansicht" id="ansicht-start">
+    <h1>Welcher Duft könnte zu <em>dir</em> passen?</h1>
+    <p class="untertext">Vier kurze Fragen: für wen, welche Duftrichtung du magst – und welche Richtungen oder einzelnen Duftnoten du nicht magst. Danach zeigt dir der Duftfinder bis zu drei Düfte auf einmal, die zu deinen Antworten passen könnten.</p>
+    <button class="btn btn-primary" id="btn-start">Duftfinder starten</button>
+    <p class="untertext" style="font-size:14px;margin-top:16px;opacity:.75">Ohne Anmeldung. Deine Antworten bleiben in deinem Browser und werden nicht gespeichert.</p>
+  </section>
+
+  <!-- ================= FRAGE-ANSICHT (wird per JS befüllt) ================= -->
+  <section class="ansicht" id="ansicht-frage" hidden>
+    <button class="btn-zurueck" id="btn-zurueck" type="button" aria-label="Zurück zur vorherigen Frage">← Zurück</button>
+    <h2 id="frage-text"></h2>
+    <p class="frage-hinweis" id="frage-hinweis" hidden></p>
+    <div class="optionen" id="frage-optionen" role="group"></div>
+    <button class="btn btn-primary" id="btn-weiter" type="button" disabled>Weiter</button>
+  </section>
+
+  <!-- ================= ERGEBNISSEITE ================= -->
+  <section class="ansicht" id="ansicht-ergebnis" hidden>
+    <button class="btn-zurueck" id="btn-zurueck-ergebnis" type="button" aria-label="Zurück zur letzten Frage">← Zurück</button>
+    <h2>Diese Düfte könnten zu deinen Vorlieben passen.</h2>
+    <p class="ergebnis-hinweis">Das ist keine sichere oder garantierte Empfehlung – nur ein erster Anhaltspunkt. Wie ein Duft auf deiner Haut riecht, zeigt erst der Test.</p>
+    <p class="ergebnis-anzahl" id="ergebnis-anzahl"></p>
+    <div id="ergebnis-liste" style="display:flex; flex-direction:column; gap:16px;"></div>
+    <button class="btn btn-sekundaer" id="btn-weitere" type="button" hidden>Weitere passende Düfte zeigen</button>
+
+    <a class="btn btn-primary btn-instagram" id="btn-instagram-ergebnis" href="https://ig.me/m/stefanie.foerster82" target="_blank" rel="noopener noreferrer">Fragen? Schreib mir</a>
+
+    <div class="hinweis-box" data-angebot="duftkoffer" hidden>
+      Du möchtest die Düfte lieber erst auf deiner Haut testen? Frag mich nach dem Duftkoffer.
+    </div>
+
+    <button class="btn btn-sekundaer" id="btn-neustart">Noch einmal von vorn</button>
+  </section>
+
+  <!-- ================= KEIN TREFFER ================= -->
+  <section class="ansicht" id="ansicht-kein-treffer" hidden>
+    <button class="btn-zurueck" id="btn-zurueck-fallback" type="button" aria-label="Zurück zur letzten Frage">← Zurück</button>
+    <h2>Noch kein eindeutiger Treffer? Dann suchen wir gemeinsam weiter.</h2>
+    <p>Schreib mir, was du magst und was gar nicht geht – ich schaue persönlich, was zu dir passen könnte.</p>
+    <a class="btn btn-primary" data-kontakt-link href="https://ig.me/m/stefanie.foerster82" target="_blank" rel="noopener noreferrer">Nachricht schreiben</a>
+
+    <div class="hinweis-box" data-angebot="duftkoffer" hidden>
+      Du möchtest die Düfte lieber erst auf deiner Haut testen? Frag mich nach dem Duftkoffer.
+    </div>
+
+    <button class="btn btn-sekundaer" id="btn-neustart-fallback">Noch einmal von vorn</button>
+  </section>
+
+  <p class="disclaimer">
+    <a href="index.html">Startseite</a> &nbsp;·&nbsp; <a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutz</a>
+  </p>
+</main>
+
+<dialog class="rueckmeldung" id="rueckmeldung-dialog" aria-labelledby="rm-titel">
+  <button class="schliessen" type="button" aria-label="Schließen" data-schliessen>×</button>
+  <div class="d-inhalt"></div>
+</dialog>
+
+<script src="data/duefte.js"></script>
+<script src="data/duefte-ergaenzung.js"></script>
+<script src="config/duftfamilien.js"></script>
+<script src="config/fragen.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/app.js"></script>
+<script src="config/einstellungen.js"></script>
+<script src="data/geschichten.js"></script>
+<script src="data/bewertungen.js"></script>
+<script src="js/duftnoten-de.js"></script>
+<script src="js/site.js"></script>
+<script src="js/ergebnis-ergaenzung.js"></script>
+</body>
+</html>
