@@ -309,6 +309,13 @@
     html{scroll-behavior:auto}
     .btn,.btn .arrow,.song-play{transition:none}
   }
+  .portrait{margin:44px 0 0;max-width:520px}
+  .portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 24px 50px rgba(4,36,42,.28)}
+  .why-photo img{object-position:center 20%}
+  @media(min-width:760px){
+    .hero-photo,.why-photo{max-width:720px;margin-inline:auto}
+    .hero-photo img,.why-photo img{object-position:center 35%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  }
 </style>
 </head>
 <body>
@@ -316,7 +323,7 @@
 <!-- START -->
 <header class="hero on-dark">
   <div class="hero-photo">
-    <img src="foto-1.jpg" alt="Stefanie Förster im dunklen Anzug, lächelnd an ein Sideboard gelehnt" />
+    <img src="portrait-bergblick.jpg" alt="Stefanie Förster" />
     <div class="wrap hero-name">
       <span>Stefanie Förster</span>
       <a class="handle" href="https://www.instagram.com/stefanie.foerster82" target="_blank" rel="noopener">@stefanie.foerster82</a>
@@ -355,6 +362,7 @@
           <div><b>April</b><span>Produkte testen, Fundament legen – auf dem Weg zur Unternehmerin.</span></div>
         </div>
       </div>
+      <figure class="portrait"><img src="portrait-hemd.jpg" alt="Stefanie Förster" loading="lazy" /></figure>
       <blockquote class="hamster">Das Hamsterrad hat durchaus seine Vorteile. Man bleibt in Bewegung – nur die Richtung ändert sich selten.</blockquote>
     </div>
   </section>
@@ -362,7 +370,7 @@
   <!-- MEIN WARUM -->
   <section class="why on-dark">
     <div class="why-photo">
-      <img src="foto-2.jpg" alt="Stefanie Förster im Café, mit Notizbuch und Kaffee am Fenster" />
+      <img src="portrait-abend.jpg" alt="Stefanie Förster" />
     </div>
     <div class="wrap why-head">
       <p class="kicker">Mein Warum</p>
@@ -414,6 +422,7 @@
     <div class="wrap">
       <p class="kicker">Erst testen, dann entscheiden</p>
       <h2>Business<br>auf <em>Probe.</em></h2>
+      <figure class="portrait"><img src="portrait-strick.jpg" alt="Stefanie Förster" loading="lazy" /></figure>
       <ol class="steps">
         <li><span class="num">01</span> Ich leihe dir meinen Duftkoffer inklusive Katalogen.</li>
         <li><span class="num">02</span> Du sammelst Bestellungen bei Freunden und Familie.</li>
